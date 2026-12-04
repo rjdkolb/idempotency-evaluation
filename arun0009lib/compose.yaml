@@ -11,7 +11,7 @@ x-app-watch: &app-watch
 
 services:
   postgres:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     profiles: ["app", "db"]
     ports:
       - "5432:5432"
@@ -60,7 +60,7 @@ services:
     develop: *app-watch
 
   traefik:
-    image: traefik:v3.7
+    image: traefik:v3.8
     profiles: ["app"]
     command:
       - "--providers.file.filename=/etc/traefik/dynamic.yml"
